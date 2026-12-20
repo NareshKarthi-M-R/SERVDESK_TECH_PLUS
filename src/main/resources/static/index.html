@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServDesk Tech+ | Corporate Service & Support Hub</title>
+  <link rel="icon" type="image/png" href="/icon/iconsdt.png">
+  
+  <style>
+    svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+  </style>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ====================================================================
+       1. ENTERPRISE CONFIDENTIAL LOGIN GATEWAY (@myserv.com)
+       ==================================================================== -->
+  <div id="auth-view" class="auth-wrapper">
+    <!-- Theme Switcher -->
+    <div class="auth-theme-switcher">
+      <div class="theme-switcher-pills">
+        <button class="theme-pill-btn active" id="auth-theme-btn-light" type="button" title="White & Brown Mode">
+          <span>Light</span>
+        </button>
+        <button class="theme-pill-btn" id="auth-theme-btn-dark" type="button" title="Black & Emerald Green Mode">
+          <span>Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-badge-sso">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          Enterprise Secured Portal
+        </div>
+
+        <div class="auth-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+
+        <h1 class="auth-title">ServDesk Tech+</h1>
+        <p class="auth-subtitle">Confidential Corporate IT Service Hub. Open registration is restricted. All accounts are managed by the System Administrator.</p>
+      </div>
+
+      <!-- Domain Policy Banner -->
+      <div class="domain-badge-notice">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <span>Authorized Corporate Domain: <span class="domain-pill">@myserv.com</span></span>
+      </div>
+
+      <!-- Confidential Login Form -->
+      <form id="confidential-login-form" onsubmit="window.TicketingApp.handleLogin(event)" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Corporate Email *</label>
+          <input type="email" class="form-input" id="login-email" placeholder="name@myserv.com" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label class="form-label" for="login-password">Confidential Password *</label>
+            <span style="font-size:11px; color:var(--text-tertiary);" id="login-pwd-hint">Default: first 5 letters of email</span>
+          </div>
+          <div class="password-input-wrapper">
+            <input type="password" class="form-input" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="password-toggle-btn" onclick="window.TicketingApp.togglePasswordVisibility('login-password')" title="Toggle password visibility">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:11px; font-size:14px; margin-top:4px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+          <span>Sign In to ServDesk Tech+</span>
+        </button>
+      </form>
+
+      <!-- RBAC Quick Switch Profiles with Password Hints -->
+      <div class="rbac-profiles-box">
+        <div class="rbac-profiles-title">
+          <span>Quick Demo Access</span>
+          <span style="font-size:10px; color:var(--text-tertiary);">One-Click Prefill</span>
+        </div>
+        <div class="rbac-buttons-grid">
+          <button type="button" class="rbac-demo-btn" onclick="window.TicketingApp.prefillLogin('admin@myserv.com', 'admin123')">
+            <span class="rbac-btn-role"> Admin</span>
+            <span class="rbac-btn-desc">admin123</span>
+          </button>
+          <button type="button" class="rbac-demo-btn" onclick="window.TicketingApp.prefillLogin('alex.rivera@myserv.com', 'alex.')">
+            <span class="rbac-btn-role"> Provider</span>
+            <span class="rbac-btn-desc">alex.</span>
+          </button>
+          <button type="button" class="rbac-demo-btn" onclick="window.TicketingApp.prefillLogin('sarah.jenkins@myserv.com', 'sarah')">
+            <span class="rbac-btn-role"> Employee</span>
+            <span class="rbac-btn-desc">sarah</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Secondary Isolated Vendor Login Link -->
+      <div class="auth-footer">
+        <button type="button" class="vendor-link-btn" id="btn-open-vendor-login">
+          <span>Third-Party Vendor / External Support? Authenticate via MFA →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       ISOLATED THIRD-PARTY VENDOR MFA MODAL
+       ==================================================================== -->
+  <div class="modal-backdrop" id="vendor-login-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:32px; height:32px; border-radius:var(--radius-sm); background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div>
+            <h3 style="font-size:15px; font-weight:700; color:var(--text-primary);">ServDesk Tech+ Vendor Portal</h3>
+            <span style="font-size:11.5px; color:var(--text-tertiary);">Secured via MFA / TOTP</span>
+          </div>
+        </div>
+        <button type="button" class="btn-icon" onclick="window.TicketingApp.closeModals()">✕</button>
+      </div>
+
+      <form id="vendor-auth-form" onsubmit="window.TicketingApp.handleVendorLogin(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="vendor-email">Vendor Email *</label>
+            <input type="email" class="form-input" id="vendor-email" value="vendor.support@partner.org" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="vendor-password">Password *</label>
+            <div class="password-input-wrapper">
+              <input type="password" class="form-input" id="vendor-password" value="Vendor@2026!" required>
+              <button type="button" class="password-toggle-btn" onclick="window.TicketingApp.togglePasswordVisibility('vendor-password')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <label class="form-label">Authenticator TOTP Code (6 Digits) *</label>
+              <span style="font-size:10.5px; color:#10B981; font-weight:600;">2FA Active</span>
+            </div>
+            <div class="totp-input-container">
+              <input type="text" class="totp-digit-input" maxlength="1" value="7" onkeyup="window.TicketingApp.totpNext(this, event)">
+              <input type="text" class="totp-digit-input" maxlength="1" value="4" onkeyup="window.TicketingApp.totpNext(this, event)">
+              <input type="text" class="totp-digit-input" maxlength="1" value="2" onkeyup="window.TicketingApp.totpNext(this, event)">
+              <input type="text" class="totp-digit-input" maxlength="1" value="9" onkeyup="window.TicketingApp.totpNext(this, event)">
+              <input type="text" class="totp-digit-input" maxlength="1" value="1" onkeyup="window.TicketingApp.totpNext(this, event)">
+              <input type="text" class="totp-digit-input" maxlength="1" value="8" onkeyup="window.TicketingApp.totpNext(this, event)">
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="window.TicketingApp.closeModals()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Verify & Authenticate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       2. MAIN WORKSPACE VIEW (ServDesk Tech+ Main )
+       ==================================================================== -->
+  <div id="app-view" class="app-container" style="display: none;">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-section">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </div>
+          <div class="brand-title">
+            <span class="brand-name">ServDesk Tech+</span>
+            <span class="brand-badge" id="sidebar-role-badge">IT Support Tier</span>
+          </div>
+        </div>
+
+        <div class="nav-group-title">Workspaces</div>
+        <ul class="nav-menu">
+          <li class="nav-item active" data-view="table">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              <span id="nav-tickets-label">All Tickets</span>
+            </div>
+            <span class="nav-badge" id="sidebar-total-badge">0</span>
+          </li>
+          <li class="nav-item" data-view="kanban" id="nav-kanban-item">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><rect x="7" y="7" width="3" height="9"></rect><rect x="14" y="7" width="3" height="5"></rect></svg>
+              <span>Kanban Board</span>
+            </div>
+          </li>
+          <li class="nav-item" data-view="dashboard" id="nav-analytics-item">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <span>SLA & Analytics</span>
+            </div>
+          </li>
+          <!-- PERMANENT STORAGE AUDIT & HISTORY TAB -->
+          <li class="nav-item" data-view="history" id="nav-history-item">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline><path d="M12 2v2"></path></svg>
+              <span id="nav-history-label">History & Audit Vault</span>
+            </div>
+            <span class="nav-badge" id="sidebar-history-count" style="background:var(--primary-muted); color:var(--primary);">0</span>
+          </li>
+          <!-- TEAM DIRECTORY (Admin/Provider) -->
+          <li class="nav-item" data-view="employees" id="nav-employees-item">
+            <div class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span>Team Directory</span>
+            </div>
+            <span class="nav-badge" id="sidebar-employees-count">3</span>
+          </li>
+        </ul>
+
+        <div class="nav-group-title" style="margin-top: 18px;" id="sidebar-quickviews-title">Quick Views</div>
+        <div class="sidebar-filters" id="sidebar-filters-container">
+          <button class="filter-chip-btn active" data-quick-filter="all">
+            <div style="display:flex; align-items:center;">
+              <span class="filter-dot" style="background:#8B5A2B;"></span>
+              <span>All Queues</span>
+            </div>
+          </button>
+          <button class="filter-chip-btn" data-quick-filter="assigned_me">
+            <div style="display:flex; align-items:center;">
+              <span class="filter-dot" style="background:#3B82F6;"></span>
+              <span>Assigned to Me</span>
+            </div>
+          </button>
+          <button class="filter-chip-btn" data-quick-filter="urgent">
+            <div style="display:flex; align-items:center;">
+              <span class="filter-dot" style="background:#EF4444;"></span>
+              <span>Urgent & High SLA</span>
+            </div>
+            <span id="sidebar-urgent-badge" style="font-size:11px; font-weight:700; color:#EF4444;">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="theme-toggle-box">
+          <div class="theme-toggle-label"><span>Theme</span></div>
+          <div class="theme-switcher-pills">
+            <button class="theme-pill-btn active" id="theme-btn-light"><span>Light</span></button>
+            <button class="theme-pill-btn" id="theme-btn-dark"><span>Dark</span></button>
+          </div>
+        </div>
+
+        <!-- User Profile Box -->
+        <div class="user-profile-box" title="Click to manage password and account security" onclick="window.TicketingApp.openProfileSecurityModal()">
+          <div class="user-profile-left">
+            <div class="user-avatar" id="user-avatar-badge">AR<span class="status-indicator"></span></div>
+            <div class="user-meta">
+              <span class="user-name" id="user-display-name">Alex Rivera</span>
+              <span class="user-role" id="user-display-role">IT Support Tier</span>
+            </div>
+          </div>
+          <div class="profile-action-icons" onclick="event.stopPropagation()">
+            <button class="btn-profile-settings" title="Change Password & Security" onclick="window.TicketingApp.openProfileSecurityModal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-1.5 1.5L14 9l-1.5-1.5L11 9l-1.5-1.5L8 9 3 14v7h7l5-5 1.5 1.5L18 16l1.5-1.5 1.5 1.5 2-2-2-2z"></path></svg>
+            </button>
+            <button class="btn-logout" id="btn-logout" title="Sign out of workspace">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <main class="main-wrapper">
+      <header class="top-header">
+        <div class="search-container">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="search-input" id="global-search-input" placeholder="Search ServDesk Tech+ by ID, subject, customer, or tag...">
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" id="btn-add-employee-trigger" onclick="window.TicketingApp.openAddEmployeeModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7.5" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+            <span>Add Employee</span>
+          </button>
+          <button class="btn btn-secondary" id="btn-clear-queue" onclick="window.TicketingApp.clearAllTickets()" title="Clears active triage queue. Permanent History remains safely preserved.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <span>Clear Active Queue</span>
+          </button>
+          <button class="btn btn-primary" id="btn-open-create-modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>New Ticket</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="view-subbar">
+        <div class="view-heading">
+          <h1 class="view-title" id="page-view-title">Support Ticket Management</h1>
+          <p class="view-subtitle" id="page-view-subtitle">Monitor, triage, and resolve incoming corporate inquiries.</p>
+        </div>
+        <div class="view-switchers" id="view-switchers-container">
+          <div class="segmented-control">
+            <button class="segment-btn active" data-view-target="table"><span>List</span></button>
+            <button class="segment-btn" data-view-target="kanban" id="seg-kanban-btn"><span>Kanban</span></button>
+            <button class="segment-btn" data-view-target="dashboard" id="seg-dashboard-btn"><span>Analytics</span></button>
+            <button class="segment-btn" data-view-target="history" id="seg-history-btn"><span>History</span></button>
+            <button class="segment-btn" data-view-target="employees" id="seg-employees-btn"><span>Directory</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE ACTIVE OUTAGE RADAR BANNER (Auto-clusters mass incidents) -->
+      <div id="live-outage-banner" class="live-outage-banner" style="display: none;"></div>
+
+      <!-- Quick Metrics Bar -->
+      <div class="metrics-grid" id="metrics-bar">
+        <div class="stat-card">
+          <div class="stat-info"><span class="stat-label">Active Tickets</span><span class="stat-value" id="stat-total-tickets">0</span></div>
+          <div class="stat-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info"><span class="stat-label">Open / Unassigned</span><span class="stat-value" id="stat-open-tickets">0</span></div>
+          <div class="stat-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info"><span class="stat-label">In Progress</span><span class="stat-value" id="stat-progress-tickets">0</span></div>
+          <div class="stat-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info"><span class="stat-label">Permanent Vault Records</span><span class="stat-value" id="stat-vault-total" style="color:var(--primary);">0</span></div>
+          <div class="stat-icon-wrapper" style="background:var(--primary-muted); color:var(--primary);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+        </div>
+      </div>
+
+      <div class="filter-toolbar" id="filter-toolbar-container">
+        <select class="filter-select" id="filter-status-select">
+          <option value="all">All Statuses</option><option value="open">Open</option><option value="progress">In Progress</option><option value="review">Under Review</option><option value="resolved">Resolved</option>
+        </select>
+        <select class="filter-select" id="filter-priority-select">
+          <option value="all">All Priorities</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option>
+        </select>
+        <select class="filter-select" id="filter-category-select">
+          <option value="all">All Categories</option><option value="Billing">Billing</option><option value="Security / Auth">Security / Auth</option><option value="Frontend UI">Frontend UI</option><option value="API / Integrations">API / Integrations</option><option value="Infrastructure">Infrastructure</option><option value="IT Equipment">IT Equipment</option>
+        </select>
+        <button class="filter-reset-btn" id="filter-reset-btn">Clear Filters</button>
+      </div>
+
+      <div class="content-body">
+        <!-- 1. Table View -->
+        <section id="table-view-section" class="table-container">
+          <table class="tickets-table">
+            <thead>
+              <tr>
+                <th style="width: 110px;">Ticket ID</th><th>Subject & Category</th><th style="width: 140px;">Status</th><th style="width: 120px;">Priority</th><th style="width: 160px;">Assignee</th><th style="width: 130px;">SLA Countdown</th><th style="width: 120px;">Updated</th>
+              </tr>
+            </thead>
+            <tbody id="tickets-table-body"></tbody>
+          </table>
+        </section>
+
+        <!-- 2. Kanban Board -->
+        <section id="kanban-view-section" class="kanban-board" style="display: none;">
+          <div class="kanban-column"><div class="kanban-col-header"><div class="kanban-col-title">Open</div><span class="kanban-col-count" id="kanban-col-open-count">0</span></div><div class="kanban-col-cards" id="kanban-col-open-cards"></div></div>
+          <div class="kanban-column"><div class="kanban-col-header"><div class="kanban-col-title">In Progress</div><span class="kanban-col-count" id="kanban-col-progress-count">0</span></div><div class="kanban-col-cards" id="kanban-col-progress-cards"></div></div>
+          <div class="kanban-column"><div class="kanban-col-header"><div class="kanban-col-title">Under Review</div><span class="kanban-col-count" id="kanban-col-review-count">0</span></div><div class="kanban-col-cards" id="kanban-col-review-cards"></div></div>
+          <div class="kanban-column"><div class="kanban-col-header"><div class="kanban-col-title">Resolved</div><span class="kanban-col-count" id="kanban-col-resolved-count">0</span></div><div class="kanban-col-cards" id="kanban-col-resolved-cards"></div></div>
+        </section>
+
+        <!-- 3. Analytics -->
+        <section id="dashboard-view-section" style="display: none;">
+          <div class="dashboard-grid">
+            <div class="dashboard-card">
+              <div class="chart-bars-container">
+                <div class="chart-bar-group"><div class="chart-bar" id="dash-bar-open" style="height: 10px;"><span class="chart-bar-val">0</span></div><span>Open</span></div>
+                <div class="chart-bar-group"><div class="chart-bar" id="dash-bar-progress" style="height: 10px;"><span class="chart-bar-val">0</span></div><span>In Progress</span></div>
+                <div class="chart-bar-group"><div class="chart-bar" id="dash-bar-review" style="height: 10px;"><span class="chart-bar-val">0</span></div><span>Review</span></div>
+                <div class="chart-bar-group"><div class="chart-bar" id="dash-bar-resolved" style="height: 10px;"><span class="chart-bar-val">0</span></div><span>Resolved</span></div>
+              </div>
+            </div>
+            <div class="dashboard-card">
+              <h3 style="font-size:15px; font-weight:700; margin-bottom:14px;">Enterprise SLA & Governance</h3>
+              <div class="sla-status-list">
+                <div class="sla-status-item">
+                  <div style="width: 100%;">
+                    <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:600;">
+                      <span>SLA Compliance Rate</span>
+                      <span id="dash-compliance-rate" style="color:var(--primary);">100%</span>
+                    </div>
+                    <div class="sla-progress-bar-bg"><div class="sla-progress-fill" id="dash-compliance-bar" style="width:100%;"></div></div>
+                  </div>
+                </div>
+                <div class="sla-status-item">
+                  <span style="color: var(--text-secondary); font-size:12.5px;">Customer Satisfaction (CSAT)</span>
+                  <span id="dash-csat-score" style="font-weight:700; color:#F59E0B; font-size:12px;">5.0 / 5.0 ★</span>
+                </div>
+                <div class="sla-status-item">
+                  <span style="color: var(--text-secondary); font-size:12.5px;">RBAC Security Level</span>
+                  <span style="font-weight:700; color:#10B981; font-size:12px;">Confidential Password / @myserv.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PERMANENT HISTORY & AUDIT VAULT VIEW -->
+        <section id="history-view-section" class="table-container" style="display: none;">
+          <div class="vault-header-banner">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <h3 style="font-size: 15px; font-weight: 700; color: var(--text-primary);" id="history-section-title">Permanent Audit History & Archival Vault</h3>
+                <span class="vault-chip"> Permanent Storage</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-tertiary); margin-top:2px;" id="history-section-subtitle">
+                Immutable record of all corporate requests, modifications, and resolutions.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary" onclick="window.TicketingApp.exportHistoryLog()" style="padding:6px 12px; font-size:12px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Export Audit Log</span>
+              </button>
+            </div>
+          </div>
+          <table class="tickets-table">
+            <thead>
+              <tr>
+                <th style="width: 110px;">Record ID</th>
+                <th>Subject & Category</th>
+                <th style="width: 130px;">Requester</th>
+                <th style="width: 150px;">Serviced By</th>
+                <th style="width: 120px;">Final Status</th>
+                <th style="width: 110px;">Priority</th>
+                <th style="width: 140px;">Archived At</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <!-- Rendered dynamically based on RBAC role -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 5. Employee Directory View -->
+        <section id="employees-view-section" class="table-container" style="display: none;">
+          <div style="padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); background: var(--bg-card-alt);">
+            <div>
+              <h3 style="font-size: 15px; font-weight: 700; color: var(--text-primary);">ServDesk Tech+ Personnel Directory</h3>
+              <p style="font-size: 12px; color: var(--text-tertiary);">Administer employee credentials, roles, and default password entries.</p>
+            </div>
+            <button class="btn btn-primary" onclick="window.TicketingApp.openAddEmployeeModal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7.5" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+              <span>Add New Employee</span>
+            </button>
+          </div>
+          <table class="tickets-table">
+            <thead>
+              <tr>
+                <th>Employee / Staff</th>
+                <th>Corporate Email</th>
+                <th>Department</th>
+                <th>RBAC Role</th>
+                <th>Password Status</th>
+                <th style="width: 100px; text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="employees-table-body">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- DRAWER: TICKET DETAIL & AUDIT TIMELINE -->
+  <div class="drawer-backdrop" id="ticket-detail-drawer">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="ticket-key" id="drawer-ticket-id">TCK-1001</span>
+          <select class="form-select" id="drawer-status-select" style="padding: 4px 8px; font-size: 12px; font-weight: 600;">
+            <option value="open">Open</option>
+            <option value="progress">In Progress</option>
+            <option value="review">Under Review</option>
+            <option value="resolved">Resolved</option>
+          </select>
+          <select class="form-select" id="drawer-priority-select" style="padding: 4px 8px; font-size: 12px; font-weight: 600;">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+        </div>
+        <button class="btn-icon" id="drawer-close-btn">✕</button>
+      </div>
+      <div class="drawer-body">
+        <h2 id="drawer-ticket-title">Ticket Title</h2>
+        <div class="ticket-meta-grid">
+          <div><strong>Requester:</strong> <span id="drawer-requester">-</span></div>
+          <div><strong>Category:</strong> <span id="drawer-category">-</span></div>
+          <div>
+            <strong>Assignee:</strong>
+            <select class="form-select" id="drawer-assignee-select" style="margin-top: 4px; padding: 4px 8px; font-size: 12px;" onchange="window.TicketingApp.changeAssignee(this.value)">
+              <!-- Populated dynamically from directory -->
+            </select>
+          </div>
+          <div><strong>SLA:</strong> <span id="drawer-sla">-</span></div>
+        </div>
+
+        <!-- BLAST RADIUS & IMPACTED EMPLOYEES (SERVICENOW DIFFERENTIATOR) -->
+        <div id="drawer-blast-radius-box" class="drawer-blast-radius-box" style="display: none;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="blast-radius-counter-pill" id="drawer-blast-radius-count"> 1 Affected</span>
+              <span style="font-size:12px; font-weight:700; color:var(--text-primary);">Impacted Employees Blast Radius</span>
+            </div>
+            <span id="drawer-auto-escalated-tag" style="display:none; font-size:10px; font-weight:700; color:#EF4444; background:rgba(239, 68, 68, 0.12); padding:2px 6px; border-radius:4px; text-transform:uppercase;"> Auto-Escalated</span>
+          </div>
+          <div class="affected-subscribers-list" id="drawer-subscribers-list"></div>
+        </div>
+
+        <div class="ticket-description-box" id="drawer-ticket-desc">Description...</div>
+
+        <!-- TICKET ATTACHMENTS SECTION (FEATURE 3) -->
+        <div id="drawer-attachments-box" class="drawer-attachments-box" style="display: none;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+            <span>Attached Screenshots & Diagnostic Files</span>
+          </div>
+          <div id="drawer-attachments-list" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+        <div class="timeline-feed" id="drawer-timeline-feed"></div>
+
+        <!-- CSAT CUSTOMER SATISFACTION RATING (FEATURE 4 - SHOWN WHEN RESOLVED) -->
+        <div id="drawer-csat-box" class="csat-card" style="display: none;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size:13px; font-weight:700; color:var(--text-primary);">Service Satisfaction Rating (CSAT)</div>
+            <span id="drawer-csat-status-badge" class="csat-score-badge">Pending Feedback</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;" id="drawer-csat-subtitle">
+            How satisfied are you with the resolution provided by IT Support?
+          </p>
+          <div class="star-rating-row" id="drawer-star-rating-container">
+            <button type="button" class="star-btn" data-star="1" onclick="window.TicketingApp.setCSATRating(1)">★</button>
+            <button type="button" class="star-btn" data-star="2" onclick="window.TicketingApp.setCSATRating(2)">★</button>
+            <button type="button" class="star-btn" data-star="3" onclick="window.TicketingApp.setCSATRating(3)">★</button>
+            <button type="button" class="star-btn" data-star="4" onclick="window.TicketingApp.setCSATRating(4)">★</button>
+            <button type="button" class="star-btn" data-star="5" onclick="window.TicketingApp.setCSATRating(5)">★</button>
+          </div>
+          <div id="drawer-csat-input-group" style="display:none; margin-top:8px;">
+            <input type="text" class="form-input" id="drawer-csat-feedback-input" placeholder="Optional comments on service quality..." style="font-size:12px; padding:6px 10px; margin-bottom:8px;">
+            <button type="button" class="btn btn-primary" onclick="window.TicketingApp.submitCSATRating()" style="padding:5px 12px; font-size:12px;">Submit CSAT Feedback</button>
+          </div>
+          <div id="drawer-csat-result" style="display:none; font-size:12px; color:var(--text-secondary); margin-top:6px;"></div>
+        </div>
+
+        <!-- Reply Area -->
+        <div style="display:flex; flex-direction:column; border:1px solid var(--border-default); border-radius:var(--radius-md); overflow:hidden;">
+          <div style="display:flex; background:var(--bg-surface-hover); border-bottom:1px solid var(--border-subtle);">
+            <button type="button" class="reply-tab-btn active" id="tab-reply-customer" style="padding:7px 14px; font-size:12px; font-weight:600; border:none; background:none; cursor:pointer;">Public Reply</button>
+            <button type="button" class="reply-tab-btn" id="tab-reply-internal" style="padding:7px 14px; font-size:12px; font-weight:600; border:none; background:none; cursor:pointer;">Internal Note (Private)</button>
+          </div>
+          <textarea class="form-textarea" id="drawer-reply-input" placeholder="Write a response..." style="border:none; border-radius:0;"></textarea>
+          <div style="display:flex; justify-content:flex-end; padding:8px 12px; background:var(--bg-surface-hover);">
+            <button type="button" class="btn btn-primary" onclick="window.TicketingApp.submitReply()" style="padding:6px 14px; font-size:12.5px;">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROFILE & SECURITY SETTINGS (NAME [ADMIN ONLY] & PASSWORD) -->
+  <div class="modal-backdrop" id="profile-security-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:32px; height:32px; border-radius:var(--radius-sm); background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <div>
+            <h3 style="font-size:15px; font-weight:700; color:var(--text-primary);">Profile & Security Settings</h3>
+            <span style="font-size:11.5px; color:var(--text-tertiary);" id="security-modal-email">user@myserv.com</span>
+          </div>
+        </div>
+        <button class="btn-icon" onclick="window.TicketingApp.closeModals()" type="button">✕</button>
+      </div>
+      <form id="change-password-form" onsubmit="window.TicketingApp.handleUpdateProfile(event)">
+        <div class="modal-body">
+          
+          <!-- Full Display Name Group (Admin Only Editable) -->
+          <div class="form-group" id="profile-name-group">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
+              <label class="form-label" for="profile-display-name" style="margin-bottom:0;">Full Display Name</label>
+              <span id="profile-role-badge-pill" style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:2px 7px; border-radius:4px;"></span>
+            </div>
+            <div style="position:relative;">
+              <input type="text" class="form-input" id="profile-display-name" placeholder="e.g. David Vance" style="width:100%;">
+              <div id="profile-name-lock-icon" style="display:none; position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--text-tertiary);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </div>
+            </div>
+            <span style="font-size:11px; color:var(--text-tertiary);" id="profile-name-hint"></span>
+          </div>
+
+          <div style="margin:16px 0 12px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+            <div style="font-size:12px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px;" id="profile-pwd-section-title">
+              Change Confidential Password
+            </div>
+            <span style="font-size:11px; color:var(--text-tertiary);" id="profile-pwd-section-hint">
+              Keep your corporate account password confidential.
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="curr-pwd">Current Password <span id="curr-pwd-required-star" style="color:var(--status-critical-text);">*</span></label>
+            <div class="password-input-wrapper">
+              <input type="password" class="form-input" id="curr-pwd" placeholder="Enter current password">
+              <button type="button" class="password-toggle-btn" onclick="window.TicketingApp.togglePasswordVisibility('curr-pwd')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="new-pwd">New Password <span id="new-pwd-required-star" style="color:var(--status-critical-text);">*</span></label>
+            <div class="password-input-wrapper">
+              <input type="password" class="form-input" id="new-pwd" placeholder="Enter new password">
+              <button type="button" class="password-toggle-btn" onclick="window.TicketingApp.togglePasswordVisibility('new-pwd')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+            <span style="font-size:11px; color:var(--text-tertiary);">Can be a combination of uppercase, lowercase, numbers, and symbols.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="confirm-new-pwd">Confirm New Password <span id="confirm-pwd-required-star" style="color:var(--status-critical-text);">*</span></label>
+            <div class="password-input-wrapper">
+              <input type="password" class="form-input" id="confirm-new-pwd" placeholder="Retype new password">
+              <button type="button" class="password-toggle-btn" onclick="window.TicketingApp.togglePasswordVisibility('confirm-new-pwd')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="window.TicketingApp.closeModals()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="profile-submit-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD NEW EMPLOYEE (ADMIN ONLY) -->
+  <div class="modal-backdrop" id="add-employee-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Provision New Employee Account</h2>
+        <button class="btn-icon" onclick="window.TicketingApp.closeModals()" type="button">✕</button>
+      </div>
+      <form id="add-employee-form" onsubmit="window.TicketingApp.handleAddEmployee(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="new-emp-name">Full Name *</label>
+            <input type="text" class="form-input" id="new-emp-name" placeholder="e.g. Marcus Chen" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="new-emp-email">Corporate Email (@myserv.com) *</label>
+            <input type="email" class="form-input" id="new-emp-email" placeholder="m.chen@myserv.com" required oninput="window.TicketingApp.updateGeneratedPasswordPreview(this.value)">
+            <span style="font-size:11px; color:var(--text-tertiary);">Must end in <strong>@myserv.com</strong></span>
+          </div>
+
+          <!-- Auto-generated password notice -->
+          <div style="background:var(--bg-surface-hover); border:1px dashed var(--border-default); border-radius:var(--radius-md); padding:10px 12px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span style="font-size:11px; font-weight:700; color:var(--text-tertiary); text-transform:uppercase;">Initial Default Password:</span>
+              <div style="font-family:var(--font-mono); font-size:13px; font-weight:700; color:var(--primary);" id="new-emp-pwd-preview">first 5 letters of email</div>
+            </div>
+            <span style="font-size:10.5px; color:var(--text-secondary);">User can change upon login</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="new-emp-role">RBAC Role *</label>
+              <select class="form-select" id="new-emp-role" required>
+                <option value="EMPLOYEE">EMPLOYEE (Requester)</option>
+                <option value="SERVICE_PROVIDER">SERVICE_PROVIDER (Support Tier)</option>
+                <option value="ADMIN">ADMIN (Full Governance)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-emp-dept">Department *</label>
+              <select class="form-select" id="new-emp-dept" required>
+                <option value="Engineering">Engineering</option>
+                <option value="Product & Design">Product & Design</option>
+                <option value="IT & Security">IT & Security</option>
+                <option value="Human Resources">Human Resources</option>
+                <option value="Finance & Ops">Finance & Ops</option>
+                <option value="Marketing & Sales">Marketing & Sales</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="window.TicketingApp.closeModals()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Provision & Add to Directory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE TICKET -->
+  <div class="modal-backdrop" id="create-ticket-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Create Corporate Support Request</h2>
+        <button class="btn-icon" id="modal-close-btn" type="button">✕</button>
+      </div>
+      <form id="create-ticket-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Subject / Issue Summary *</label>
+            <input type="text" class="form-input" id="new-ticket-title" placeholder="Brief summary of request (e.g. VPN not connecting)..." required oninput="window.TicketingApp.onTicketTitleInput(this.value)" autocomplete="off">
+            <!-- OUTAGE STORM SHIELD: Real-Time Pre-Submission Incident Clustering -->
+            <div id="outage-storm-shield" class="storm-shield-box" style="display: none;"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Requester Name *</label>
+              <input type="text" class="form-input" id="new-ticket-requester-name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Requester Corporate Email *</label>
+              <input type="email" class="form-input" id="new-ticket-requester-email" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Priority</label>
+              <select class="form-select" id="new-ticket-priority">
+                <option value="low">Low (48h SLA)</option>
+                <option value="medium" selected>Medium (24h SLA)</option>
+                <option value="high">High (4h SLA)</option>
+                <option value="critical">Critical (1h SLA)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select class="form-select" id="new-ticket-category">
+                <option value="Billing">Billing & Procurement</option>
+                <option value="Security / Auth">Security & VPN</option>
+                <option value="Frontend UI">Software & Tools</option>
+                <option value="Infrastructure">Cloud & Infrastructure</option>
+                <option value="IT Equipment">IT Hardware & Equipment</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" id="new-ticket-desc" placeholder="Detailed reproduction steps or specifications..."></textarea>
+          </div>
+
+          <!-- SCREENSHOT & FILE ATTACHMENTS (FEATURE 3) -->
+          <div class="form-group">
+            <label class="form-label">Screenshot / Diagnostic File Attachments</label>
+            <div class="attachment-dropzone" id="ticket-attachment-dropzone" onclick="document.getElementById('ticket-file-input').click()">
+              <input type="file" id="ticket-file-input" style="display:none;" multiple accept="image/*,.pdf,.txt,.log,.json" onchange="window.TicketingApp.handleFileInputChange(this.files)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+              <div style="font-size:12.5px; font-weight:600; color:var(--text-primary);">Click or Drag & Drop screenshots or error log files here</div>
+              <span style="font-size:11px; color:var(--text-tertiary);">Supports PNG, JPG, PDF, TXT up to 5MB</span>
+            </div>
+            <div class="attachment-previews-grid" id="new-ticket-attachment-previews"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="app.js"></script>
+</body>
+</html>
